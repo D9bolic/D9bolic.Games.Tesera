@@ -1,0 +1,155 @@
+@page "/"
+@using D9bolic.TableTop.UI.Blazor.Models
+@using D9bolic.TableTop.UI.Blazor.Services
+@using D9bolic.TableTop.UI.Blazor.Components.Collection
+@inject ITeseraGamesService TeseraGamesService
+@inject IStateManager StateManager;
+@inject ISyncService SyncService
+@inject IJSRuntime _js
+@implements IAsyncDisposable
+
+<PageTitle>Tabletop games</PageTitle>
+
+<div>
+    @if (IsLoading)
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="my-7 object-fill"/>
+    }
+    else if (LoadError is not null)
+    {
+        <MudAlert Severity="Severity.Error" Class="my-4">
+            Failed to load the game collection from Tesera: @LoadError
+        </MudAlert>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@ReloadGames">Retry</MudButton>
+    }
+    else if (_isMobile && SelectedGame is not null)
+    {
+        @* Mobile detail view — full-width with back button *@
+        <MudToolBar>
+            <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Size="Size.Large"
+                           OnClick="@(() => SelectedGame = null)"/>
+            <MudSpacer/>
+            <MudIconButton Icon="@Icons.Material.Outlined.Remove" Size="Size.Large"
+                           Disabled="@IsDisabled" OnClick="@RemoveCollection"/>
+        </MudToolBar>
+        <div class="games-detail overflow-auto">
+            <OwnedGame Game="SelectedGame"/>
+        </div>
+    }
+    else
+    {
+        <MudToolBar>
+            @* On mobile hide the Remove button in toolbar — it moves to the detail view. *@
+            <MudIconButton Icon="@Icons.Material.Outlined.Add"
+                           Size="@(_isMobile ? Size.Large : Size.Medium)"
+                           OnClick="@AddToCollection"/>
+            @if (!_isMobile)
+            {
+                <MudIconButton Icon="@Icons.Material.Outlined.Remove" Disabled="@IsDisabled" OnClick="@RemoveCollection"/>
+            }
+            <MudSpacer />
+            <MudIconButton Icon="@Icons.Material.Filled.ImportExport"
+                           Size="@(_isMobile ? Size.Large : Size.Medium)"
+                           OnClick="@Sync"/>
+        </MudToolBar>
+        <MudGrid>
+            <MudItem xs="12" sm="3">
+                <MudList T="Game" SelectionMode="SelectionMode.SingleSelection" @bind-SelectedValue="SelectedGame" Class="games overflow-auto">
+                    @foreach (var game in StateManager.Games)
+                    {
+                        <MudListItem T="Game" Text="@game.Name" Value="@game"/>
+                    }
+                </MudList>
+            </MudItem>
+            @if (!_isMobile)
+            {
+                <MudItem xs="9">
+                    @if (SelectedGame is not null)
+                    {
+                        <div class="games overflow-auto">
+                            <OwnedGame Game="SelectedGame"/>
+                        </div>
+                    }
+                </MudItem>
+            }
+        </MudGrid>
+    }
+</div>
+
+@code {
+    // True once JS reports window.innerWidth < 600; default false avoids
+    // a layout flash before the first OnAfterRenderAsync call on desktop.
+    private bool _isMobile;
+    private bool IsLoading = true;
+    private string? LoadError;
+    private bool IsDisabled => SelectedGame is null;
+
+    private Game? SelectedGame { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Query the real viewport width via JS — the only reliable way in WASM
+            // before MudBlazor v8's IBrowserViewportService listener is wired up.
+            var width = await _js.InvokeAsync<int>("eval", "window.innerWidth");
+            var mobile = width < 600;
+            if (mobile != _isMobile)
+            {
+                _isMobile = mobile;
+                StateHasChanged();
+            }
+        }
+        await base.OnAfterRenderAsync(firstRender);
+    }
+
+    protected override Task OnInitializedAsync() => ReloadGames();
+
+    private async Task ReloadGames()
+    {
+        IsLoading = true;
+        LoadError = null;
+        try
+        {
+            await TeseraGamesService.GetOwnedGames();
+        }
+        catch (Exception ex)
+        {
+            LoadError = ex.Message;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private async Task RemoveCollection()
+    {
+        if (SelectedGame is null)
+        {
+            return;
+        }
+
+        if (await TeseraGamesService.RemoveGame(SelectedGame))
+        {
+            SelectedGame = null;
+        }
+    }
+
+    private async Task AddToCollection()
+    {
+        var game = await TeseraGamesService.AddGame();
+        if (game is not null)
+        {
+            SelectedGame = game;
+            StateHasChanged();
+        }
+    }
+
+    private Task Sync()
+    {
+        return SyncService.Sync();
+    }
+
+    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+}

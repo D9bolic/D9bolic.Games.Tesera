@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <ScopedCssEnabled>true</ScopedCssEnabled>
+        <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+        <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+        <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices"  />
+        <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" />
+        <PackageReference Include="Selenium.WebDriver"  />
+        <PackageReference Include="WebDriverManager"  />
+        <ProjectReference Include="..\..\..\Api.Prototyping\src\D9bolic.Generator.Configuration\D9bolic.Generator.Configuration.csproj" OutputItemType="Analyzer" />
+        <PackageReference Include="BoardGamer.BoardGameGeek"  />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions"  OutputItemType="Analyzer" />
+        <ProjectReference Include="..\..\..\Identity\src\D9bolic.Identity.Client\D9bolic.Identity.Client.csproj" />
+        <ProjectReference Include="..\D9bolic.Tabletop.API.Tesera.Client\D9bolic.Tabletop.API.Tesera.Client.csproj" />
+        <ProjectReference Include="..\..\..\Components.UI.Blazor\src\D9bolic.UI.Blazor.Controls\D9bolic.UI.Blazor.Controls.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Blazorise"  />
+        <PackageReference Include="Blazorise.RichTextEdit"  />
+        <PackageReference Include="Microsoft.AspNetCore.Cors"  />
+        <PackageReference Include="MudBlazor"  />
+        <PackageReference Include="MudBlazor.ThemeManager"  />
+        <PackageReference Include="Radzen.Blazor"  />
+        <PackageReference Include="AutoMapper"  />
+        <PackageReference Include="Microsoft.AspNetCore.Cors"  />
+        <PackageReference Include="Microsoft.Bcl.AsyncInterfaces"  />
+        <PackageReference Include="Microsoft.Extensions.Caching.Memory"  />
+        <PackageReference Include="RestEase"  />
+        <PackageReference Include="RestEase.SourceGenerator" >
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Saapp.UI.Radzen.Blazor"  />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Update="wwwroot\appsettings.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content Update="wwwroot\icons\ic1.gif">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content Update="wwwroot\icons\ic2.gif">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content Update="wwwroot\icons\ic3.gif">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content Update="wwwroot\icons\ic4.gif">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content Update="wwwroot\icons\ic5.gif">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="CompareNETObjects"  />
+        <PackageReference Include="LiveChartsCore.SkiaSharpView.Blazor"  />
+        <PackageReference Include="Mapster"  />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly"  />
+        <PackageReference Include="Microsoft.Extensions.Http"  />
+    </ItemGroup>
+</Project>

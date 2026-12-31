@@ -1,0 +1,42 @@
+@using D9bolic.TableTop.UI.Blazor.Models
+
+<span>
+    @* On mobile stack the image above the stats/description (xs="12").
+       On desktop keep the 3/9 side-by-side layout. *@
+    <MudGrid>
+        <MudItem xs="12" sm="3">
+            <MudImage Src="@Game.ImageUrl" Alt="@Game.Name" Elevation="25" Class="rounded-lg game-image"/>
+        </MudItem>
+        <MudItem xs="12" sm="9">
+            <ul class="classnav">
+                <meta itemprop="numberOfPlayers" content="2-5">
+                <li>
+                    <img src="/icons/ic1.gif" width="20" height="20" align="absmiddle" title="число игроков">@Game.MinimalPlayersCount - @Game.MaximalPlayersCount
+                </li>
+                <li>
+                    <img src="/icons/ic2.gif" width="20" height="20" align="absmiddle" title="рекомендуемое число игроков">@Game.ComfortableMinimalPlayersCount - @Game.ComfortableMaximalPlayersCount
+                </li>
+                <meta itemprop="typicalagerange" content="12-">
+                <li>
+                    <img src="/icons/ic5.gif" width="20" height="20" align="absmiddle" title="возраст">
+                </li>
+                <li>
+                    <img src="/icons/ic3.gif" width="20" height="20" align="absmiddle" title="время освоения">-
+                </li>
+                <li>
+                    <img src="/icons/ic4.gif" width="20" height="20" align="absmiddle" title="время партии">100 - 150 мин
+                </li>
+            </ul>
+            @((MarkupString) (Game.Description ?? Game.ShortDescription ?? string.Empty))
+        </MudItem>
+    </MudGrid>
+</span>
+
+@code {
+    [Parameter] public Game Game { get; set; } = null!;
+
+    RenderFragment GetDescription(string message)
+    {
+        return @<div>@message</div>;
+    }
+}

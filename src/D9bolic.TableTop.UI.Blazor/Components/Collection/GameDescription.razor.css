@@ -1,0 +1,38 @@
+::deep .classnav {
+    color: #596876;
+    background-color: #d9e1ea;
+    display: block;
+    font-family: Georgia;
+    font-size: 14px;
+    clear: both;
+    height: 35px;
+    line-height: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-top: 7px solid #fff;
+}
+::deep .classnav li {
+    float: left;
+    margin-right: 10px;
+    height: 20px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    padding-right: 3px;
+    padding-left: 10px;
+}
+
+::deep ol, ul {
+    list-style-image: none;
+    list-style-position: outside;
+    list-style-type: none;
+}
+
+/* On mobile the game cover image goes full-width above the stats,
+   capped at 280 px height so it doesn't dominate the screen. */
+@media (max-width: 599px) {
+    ::deep .game-image {
+        width: 100% !important;
+        max-height: 280px;
+        object-fit: contain;
+    }
+}

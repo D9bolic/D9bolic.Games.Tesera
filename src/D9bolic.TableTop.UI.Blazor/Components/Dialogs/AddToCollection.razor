@@ -1,0 +1,33 @@
+@using D9bolic.GameLibrary.Tesera.Client
+@using D9bolic.TableTop.UI.Blazor.Services
+@using D9bolic.UI.Blazor.Controls.Dialogs
+@inject ITeseraGamesService TeseraGamesService
+@inject IStateManager StateManager
+
+<ModelDialog Model="@Model" Title="@Title" Icon="@Icon">
+    <div style="width: 500px" class="pa-4">
+        <MudAutocomplete DebounceInterval="300" T="TeseraSearchInfo" Label="Games" @bind-Value="Model" SearchFunc="@GamesProvider" ToStringFunc="@(e => e?.Title ?? string.Empty)"
+                         ResetValueOnEmptyText="@true"/>
+    </div>
+</ModelDialog>
+
+@code {
+
+    [Parameter] public string Title { get; set; } = null!;
+
+    [Parameter] public string Icon { get; set; } = null!;
+
+    [Parameter] public TeseraSearchInfo? Model { get; set; }
+
+    private async Task<IEnumerable<TeseraSearchInfo>> GamesProvider(string value, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return Array.Empty<TeseraSearchInfo>();
+        }
+        var foundGames =  await TeseraGamesService.SearchByName(value);
+
+        return foundGames.Where(f => StateManager.Games.All(g => g.TeseraId != f.TeseraId));
+    }
+
+}

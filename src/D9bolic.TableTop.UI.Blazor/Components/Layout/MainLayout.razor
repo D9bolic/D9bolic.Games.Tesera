@@ -1,0 +1,68 @@
+@using Color = MudBlazor.Color
+@inherits LayoutComponentBase
+@inject IJSRuntime _js
+@implements IAsyncDisposable
+
+<MudThemeProvider/>
+<MudDialogProvider/>
+<MudSnackbarProvider/>
+<RadzenDialog/>
+
+<div>
+    <MudLayout>
+        <MudAppBar Elevation="1">
+            <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
+                           Size="@(_isMobile ? Size.Large : Size.Medium)"
+                           OnClick="@((e) => DrawerToggle())"/>
+            <MudLink Href="/" Underline="Underline.None" Color="Color.Inherit">
+                <MudText Typo="Typo.h5" Class="ml-3" Style="cursor:pointer">TableTop</MudText>
+            </MudLink>
+            <MudSpacer/>
+        </MudAppBar>
+        @* On mobile the drawer overlays as Temporary so it doesn't shrink content area;
+           on desktop it uses Responsive clip-always behaviour unchanged. *@
+        <MudDrawer @bind-Open="_drawerOpen"
+                   ClipMode="@(_isMobile ? DrawerClipMode.Never : DrawerClipMode.Always)"
+                   Variant="@(_isMobile ? DrawerVariant.Temporary : DrawerVariant.Responsive)"
+                   Elevation="2">
+            <NavMenu/>
+        </MudDrawer>
+        <MudMainContent>
+            @Body
+        </MudMainContent>
+        <MudScrollToTop>
+            <MudFab Color="Color.Tertiary" Icon="@Icons.Material.Filled.ArrowCircleUp"/>
+        </MudScrollToTop>
+    </MudLayout>
+</div>
+
+@code {
+    // True once JS reports window.innerWidth < 600; default false avoids
+    // a layout flash before the first OnAfterRenderAsync call on desktop.
+    private bool _isMobile;
+    private bool _drawerOpen = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Query the real viewport width via JS — the only reliable way in WASM
+            // before MudBlazor v8's IBrowserViewportService listener is wired up.
+            var width = await _js.InvokeAsync<int>("eval", "window.innerWidth");
+            var mobile = width < 600;
+            if (mobile != _isMobile)
+            {
+                _isMobile = mobile;
+                StateHasChanged();
+            }
+        }
+        await base.OnAfterRenderAsync(firstRender);
+    }
+
+    void DrawerToggle()
+    {
+        _drawerOpen = !_drawerOpen;
+    }
+
+    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+}

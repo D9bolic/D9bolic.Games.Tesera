@@ -1,0 +1,50 @@
+@using D9bolic.TableTop.UI.Blazor.Models
+@using D9bolic.TableTop.UI.Blazor.Services
+@inject ITeseraGamesService TeseraGamesService
+
+<MudGrid>
+    <MudItem xs="12">
+        <h2>@Game.Name</h2>
+        <GameDescription Game="@Game"></GameDescription>
+    </MudItem>
+    <MudItem xs="12">
+        @if (IsLoading)
+        {
+            <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="my-7 object-fill"/>
+        }
+        else
+        {
+            <MudList T="Addon">
+                @foreach (var addon in Addons)
+                {
+                    <AddonMudListItem Addon="@addon" Text="@addon.Name">
+                        <NestedList>
+                            <GameDescription Game="@addon"></GameDescription>
+                        </NestedList>
+                    </AddonMudListItem>
+                }
+            </MudList>
+        }
+    </MudItem>
+</MudGrid>
+
+@code {
+    private bool IsLoading { get; set; } = true;
+    private IEnumerable<Addon> Addons { get; set; } = new List<Addon>();
+
+    [Parameter] public Game Game { get; set; } = null!;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        IsLoading = true;
+        try
+        {
+            Addons = await TeseraGamesService.GetGameAddons(Game);
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+}

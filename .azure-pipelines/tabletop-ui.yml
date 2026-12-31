@@ -1,0 +1,35 @@
+trigger:
+  branches:
+    include:
+      - develop
+    include:
+      - src/D9bolic.TableTop.UI.Blazor/**
+      - src/D9bolic.Tabletop.API.Tesera.Client/**
+      - Games.Tesera.sln
+variables:
+  artifactName: tabletop-ui
+
+jobs:
+  - job: Build
+    displayName: 'Build d9bolic-tabletop-ui (Local)'
+    pool:
+      name: Local
+    steps:
+      - template: templates/build-publish-hosted.yml
+        parameters:
+          projectPath: 'src/D9bolic.TableTop.UI.Blazor/D9bolic.TableTop.UI.Blazor.csproj'
+          publishProfile: Azure
+          artifactName: $(artifactName)
+
+  - job: Deploy
+    displayName: 'Deploy d9bolic-tabletop-ui (VM)'
+    dependsOn: Build
+    pool:
+      name: VM
+    steps:
+      - template: templates/build-deploy-linux-systemd.yml
+        parameters:
+          artifactName: $(artifactName)
+          serviceName: 'd9bolic-tabletop-ui'
+          binaryName: 'D9bolic.TableTop.UI.Blazor'
+          deployDir: '/opt/d9bolic/tabletop-ui'

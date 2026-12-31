@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Test host -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk"  />
+
+    <!-- xUnit v2 -->
+    <PackageReference Include="xunit"  />
+    <PackageReference Include="xunit.runner.visualstudio" >
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!-- Mocking -->
+    <PackageReference Include="Moq"  />
+    <PackageReference Include="Moq.AutoMock"  />
+
+    <!-- Assertions -->
+    <PackageReference Include="AwesomeAssertions"  />
+
+    <!-- Coverage -->
+    <PackageReference Include="coverlet.collector" >
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!-- bunit for Blazor component testing -->
+    <PackageReference Include="bunit"  />
+    <!-- MudBlazor needed to render components that use it -->
+    <PackageReference Include="MudBlazor"  />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\D9bolic.TableTop.UI.Blazor\D9bolic.TableTop.UI.Blazor.csproj" />
+  </ItemGroup>
+
+</Project>

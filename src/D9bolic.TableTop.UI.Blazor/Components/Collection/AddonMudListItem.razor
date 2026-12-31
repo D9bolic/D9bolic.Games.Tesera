@@ -1,0 +1,30 @@
+@inject ITeseraGamesService TeseraGamesService
+@using D9bolic.TableTop.UI.Blazor.Services
+@inherits MudListItem<D9bolic.TableTop.UI.Blazor.Models.Addon>;
+<div class="d-flex">
+    <div Class="flex-none">
+        <MudCheckBox T="bool" Value="@Addon.IsOwned" ValueChanged="x => OnCheckChanged(x)"></MudCheckBox>
+    </div>
+    <div Class="flex-1">
+        @{
+            base.BuildRenderTree(__builder);
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public D9bolic.TableTop.UI.Blazor.Models.Addon Addon { get; set; }
+
+    private async Task OnCheckChanged(bool arg)
+    {
+        if (arg)
+        {
+            await TeseraGamesService.AddAddon(Addon);
+        }
+        else
+        {
+            await TeseraGamesService.RemoveAddon(Addon);
+        }
+    }
+
+}

@@ -1,0 +1,23 @@
+::deep .games {
+    height: 100vh;
+}
+
+/* On mobile the game list takes up to 50 vh so it doesn't crowd the viewport,
+   and list items hit the 48 px Material touch-target minimum. */
+@media (max-width: 599px) {
+    ::deep .games {
+        height: auto;
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+
+    ::deep .games-detail {
+        height: auto;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+
+    ::deep .mud-list-item {
+        min-height: 48px;
+    }
+}
