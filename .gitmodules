@@ -1,0 +1,12 @@
+[submodule "Api.Prototyping"]
+	path = Api.Prototyping
+	url = https://github.com/D9bolic/Api.Prototyping.git
+	branch = main
+[submodule "Components.UI.Blazor"]
+	path = Components.UI.Blazor
+	url = https://github.com/D9bolic/Components.UI.Blazor.git
+	branch = main
+[submodule "Identity"]
+	path = Identity
+	url = https://github.com/D9bolic/Identity.git
+	branch = main
