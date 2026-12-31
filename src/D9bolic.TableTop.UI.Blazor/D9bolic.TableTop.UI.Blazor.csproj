@@ -14,12 +14,12 @@
         <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" />
         <PackageReference Include="Selenium.WebDriver"  />
         <PackageReference Include="WebDriverManager"  />
-        <ProjectReference Include="..\..\..\Api.Prototyping\src\D9bolic.Generator.Configuration\D9bolic.Generator.Configuration.csproj" OutputItemType="Analyzer" />
+        <ProjectReference Include="..\..\Api.Prototyping\src\D9bolic.Generator.Configuration\D9bolic.Generator.Configuration.csproj" OutputItemType="Analyzer" />
         <PackageReference Include="BoardGamer.BoardGameGeek"  />
         <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions"  OutputItemType="Analyzer" />
-        <ProjectReference Include="..\..\..\Identity\src\D9bolic.Identity.Client\D9bolic.Identity.Client.csproj" />
+        <ProjectReference Include="..\..\Identity\src\D9bolic.Identity.Client\D9bolic.Identity.Client.csproj" />
         <ProjectReference Include="..\D9bolic.Tabletop.API.Tesera.Client\D9bolic.Tabletop.API.Tesera.Client.csproj" />
-        <ProjectReference Include="..\..\..\Components.UI.Blazor\src\D9bolic.UI.Blazor.Controls\D9bolic.UI.Blazor.Controls.csproj" />
+        <ProjectReference Include="..\..\Components.UI.Blazor\src\D9bolic.UI.Blazor.Controls\D9bolic.UI.Blazor.Controls.csproj" />
     </ItemGroup>
 
     <ItemGroup>
